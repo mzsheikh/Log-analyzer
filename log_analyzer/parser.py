@@ -109,7 +109,7 @@ def parse_timestamp(value: Any) -> datetime | None:
     if isinstance(value, bool):
         return None
 
-    if isinstance(value, int | float):
+    if isinstance(value, (int, float)):
         return _timestamp_from_epoch(float(value))
 
     if value is None:
@@ -149,7 +149,7 @@ def parse_duration_ms(value: Any) -> float | None:
     if isinstance(value, bool) or value is None:
         return None
 
-    if isinstance(value, int | float):
+    if isinstance(value, (int, float)):
         duration = float(value)
         return duration if duration >= 0 else None
 

@@ -2,25 +2,25 @@
 
 ## 1. How to run
 
-Runtime requires Python 3.11 or newer and no third-party packages.
+Runtime requires Python 3.8 or newer and no third-party packages.
 
 Analyze a log file from the repo root:
 
 ```bash
-python3.11 -m log_analyzer /path/to/server.log
+python3 -m log_analyzer /path/to/server.log
 ```
 
 Generate a representative log and analyze it:
 
 ```bash
-python3.11 scripts/generate_logs.py --output sample.log --lines 1000 --seed 7
-python3.11 -m log_analyzer sample.log
+python3 scripts/generate_logs.py --output sample.log --lines 1000 --seed 7
+python3 -m log_analyzer sample.log
 ```
 
 Run tests:
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e ".[dev]"
 pytest
@@ -28,7 +28,7 @@ pytest
 
 ## 2. Stack choice
 
-I chose a Python 3.11 CLI with standard-library runtime dependencies because this task is mostly streaming text parsing, counters, and terminal reporting. Python keeps the parser readable, works on a fresh machine, and avoids making reviewers install a service, database, browser, or UI stack just to inspect an unknown log file.
+I chose a Python CLI with standard-library runtime dependencies because this task is mostly streaming text parsing, counters, and terminal reporting. Python keeps the parser readable, works on a fresh machine, and avoids making reviewers install a service, database, browser, or UI stack just to inspect an unknown log file.
 
 A worse choice would have been a web dashboard or a pandas-first implementation. A dashboard would add setup friction unrelated to the core parsing problem, and pandas would encourage loading the whole file into memory before understanding malformed rows. Shell tools like awk/sed would also be brittle for quoted fields, JSON lines, and multiple timestamp formats.
 
@@ -46,7 +46,7 @@ Without this handling, the parser could either skip a usable line or shift `53ms
 
 ## 4. AI usage
 
-I used Codex/GPT-5 in this coding session for the implementation. I asked it to build the Python 3.11 CLI, tolerant parser, analyzer report, sample-log generator, pytest tests, README, and this answers file from the assessment prompt.
+I used Codex/GPT-5 in this coding session for the implementation. I asked it to build the Python CLI, tolerant parser, analyzer report, sample-log generator, pytest tests, README, and this answers file from the assessment prompt.
 
 The AI-produced direction included a package layout, parser/analyzer split, generator scenarios, and tests for malformed lines. I changed the parser behavior around incomplete records: instead of treating missing status or missing duration as fatal, the final code keeps records with a timestamp, method, and path, then records anomalies in the report. I made that change because the assessment emphasizes graceful degradation and not silently dropping data.
 
