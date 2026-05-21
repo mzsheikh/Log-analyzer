@@ -46,11 +46,15 @@ Without this handling, the parser could either skip a usable line or shift `53ms
 
 ## 4. AI usage
 
-I used Codex/GPT-5 in this coding session for the implementation. I asked it to build the Python CLI, tolerant parser, analyzer report, sample-log generator, pytest tests, README, and this answers file from the assessment prompt.
+I used Codex/GPT-5 (Extra High) in this coding session for the implementation. I asked it to build the Python CLI, tolerant parser, analyzer report, sample-log generator, pytest tests, README, and this answers file from the assessment prompt. 
+
+This solution is completed with 15 mins reading, planning and brainstorming the problem, implemented in 3 mins with AI, 15 mins reviewing the code and 20 mins testing the code with the sample data.
 
 The AI-produced direction included a package layout, parser/analyzer split, generator scenarios, and tests for malformed lines. I changed the parser behavior around incomplete records: instead of treating missing status or missing duration as fatal, the final code keeps records with a timestamp, method, and path, then records anomalies in the report. I made that change because the assessment emphasizes graceful degradation and not silently dropping data.
 
 No other AI tools were used.
+
+I actually specifically asked that choose a language and runtime, which are easy to setup and widely used on different cloud platforms such as AWS lambda functions, ECS, EC2 instances such as linux, mac or windows, Azure services, local machines. Also, since python is an iterpreted language I can debug a downloaded log file easily line by line, file by file. And python is very good with data, logs and supported on various platforms.
 
 ## 5. Honest gap
 
